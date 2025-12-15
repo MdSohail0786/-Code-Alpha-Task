@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="music-player">
+        <!-- Album Art -->
+        <div class="album-art">
+          <img
+            src="https://placehold.co/300x300?text=Album+Cover+Art+with+Vibrant+Colors"
+            alt="Album cover art with vibrant colors"
+            id="albumArt"
+          />
+        </div>
+
+        <!-- Song Info -->
+        <div class="song-info">
+          <h2 id="songTitle">Song Title</h2>
+          <p id="artist">Artist Name</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+          <span id="currentTime">0:00</span>
+          <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+            <input
+              type="range"
+              id="progressSlider"
+              min="0"
+              max="100"
+              value="0"
+              class="slider"
+            />
+          </div>
+          <span id="duration">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button id="prevBtn" class="control-btn" title="Previous">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5"></line>
+            </svg>
+          </button>
+          <button id="playBtn" class="control-btn play-btn" title="Play">
+            <svg
+              id="playIcon"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg
+              id="pauseIcon"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              style="display: none"
+            >
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button id="nextBtn" class="control-btn" title="Next">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-container">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path
+              d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"
+            ></path>
+          </svg>
+          <input
+            type="range"
+            id="volumeSlider"
+            min="0"
+            max="100"
+            value="70"
+            class="slider volume-slider"
+          />
+          <span id="volumeValue">70%</span>
+        </div>
+
+        <!-- Autoplay Toggle -->
+        <div class="autoplay-container">
+          <label class="toggle-label">
+            <input type="checkbox" id="autoplayToggle" />
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Autoplay</span>
+          </label>
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist-container">
+          <h3>Playlist</h3>
+          <ul id="playlist" class="playlist">
+            <!-- Playlist items will be added dynamically -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
